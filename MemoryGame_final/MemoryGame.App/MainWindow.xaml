@@ -1,0 +1,7 @@
+<Window x:Class="MemoryGame.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Знайди пару" Width="1000" Height="760" MinWidth="760" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}">
+    <ContentControl x:Name="Host"/>
+</Window>

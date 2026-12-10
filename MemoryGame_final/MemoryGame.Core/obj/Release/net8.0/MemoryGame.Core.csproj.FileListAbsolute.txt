@@ -1,0 +1,11 @@
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\bin\Release\net8.0\MemoryGame.Core.deps.json
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\bin\Release\net8.0\MemoryGame.Core.dll
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\bin\Release\net8.0\MemoryGame.Core.pdb
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.GeneratedMSBuildEditorConfig.editorconfig
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.AssemblyInfoInputs.cache
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.AssemblyInfo.cs
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.csproj.CoreCompileInputs.cache
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.dll
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\refint\MemoryGame.Core.dll
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\MemoryGame.Core.pdb
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.Core\obj\Release\net8.0\ref\MemoryGame.Core.dll

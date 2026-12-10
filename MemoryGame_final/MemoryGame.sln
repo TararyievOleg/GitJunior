@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MemoryGame.App", "MemoryGame.App\MemoryGame.App.csproj", "{935C0D79-4C28-4EC5-BF97-7F756E82DCC1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MemoryGame.Core", "MemoryGame.Core\MemoryGame.Core.csproj", "{8B7FB2AE-3EF0-4B77-8621-BC80F6E76C14}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MemoryGame.Tests", "MemoryGame.Tests\MemoryGame.Tests.csproj", "{FA2B6836-7BEF-4178-93F8-C273CC5E21AB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8B7FB2AE-3EF0-4B77-8621-BC80F6E76C14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B7FB2AE-3EF0-4B77-8621-BC80F6E76C14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B7FB2AE-3EF0-4B77-8621-BC80F6E76C14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B7FB2AE-3EF0-4B77-8621-BC80F6E76C14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{935C0D79-4C28-4EC5-BF97-7F756E82DCC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{935C0D79-4C28-4EC5-BF97-7F756E82DCC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{935C0D79-4C28-4EC5-BF97-7F756E82DCC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{935C0D79-4C28-4EC5-BF97-7F756E82DCC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA2B6836-7BEF-4178-93F8-C273CC5E21AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA2B6836-7BEF-4178-93F8-C273CC5E21AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA2B6836-7BEF-4178-93F8-C273CC5E21AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA2B6836-7BEF-4178-93F8-C273CC5E21AB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

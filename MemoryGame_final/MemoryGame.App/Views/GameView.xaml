@@ -1,0 +1,49 @@
+<UserControl x:Class="MemoryGame.App.Views.GameView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель стану -->
+        <Border Background="{StaticResource PanelBrush}" CornerRadius="12" Padding="20,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="PlayerText" FontSize="20" FontWeight="SemiBold" Text="Гравець"/>
+                    <TextBlock x:Name="LevelText" Style="{StaticResource StatLabel}" Text="Рівень"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="32,0,0,0">
+                    <TextBlock Text="Час" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="TimeText" Text="00:00" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="32,0,0,0">
+                    <TextBlock Text="Ходи" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="MovesText" Text="0" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3" Margin="32,0,0,0">
+                    <TextBlock Text="Пари" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="PairsText" Text="0 / 0" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Ігрове поле -->
+        <Viewbox Grid.Row="1" Margin="0,16" Stretch="Uniform">
+            <UniformGrid x:Name="Board"/>
+        </Viewbox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Нова гра" Style="{StaticResource PrimaryButton}" Width="180" Margin="8,0" Click="NewGame_Click"/>
+            <Button Content="У меню" Style="{StaticResource SecondaryButton}" Width="180" Margin="8,0" Click="Menu_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

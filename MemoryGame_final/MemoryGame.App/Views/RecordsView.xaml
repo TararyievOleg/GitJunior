@@ -1,0 +1,54 @@
+<UserControl x:Class="MemoryGame.App.Views.RecordsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="40,32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Таблиця рекордів" FontSize="34" FontWeight="Bold"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16">
+            <TextBlock Text="Рівень:" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <ComboBox x:Name="LevelBox" Width="240" Foreground="{StaticResource BgBrush}" FontSize="15" SelectionChanged="LevelBox_SelectionChanged">
+                <!-- загальний стиль TextBlock робить текст білим; у списку потрібен темний -->
+                <ComboBox.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{StaticResource BgBrush}"/>
+                    </Style>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="{StaticResource BgBrush}"/>
+                    </Style>
+                </ComboBox.Resources>
+            </ComboBox>
+        </StackPanel>
+        <DataGrid x:Name="RecordsGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                  CanUserAddRows="False" FontSize="15" RowHeight="34" GridLinesVisibility="Horizontal"
+                  Background="{StaticResource PanelBrush}" RowBackground="#2E3A60" AlternatingRowBackground="#273153"
+                  Foreground="{StaticResource TextBrush}" BorderThickness="0" HorizontalGridLinesBrush="#3B4777">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#1E2640"/>
+                    <Setter Property="Foreground" Value="#FFB300"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="10,8"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Place}" Width="50"/>
+                <DataGridTextColumn Header="Гравець" Binding="{Binding Result.PlayerName}" Width="*"/>
+                <DataGridTextColumn Header="Очки" Binding="{Binding Result.Score}" Width="90"/>
+                <DataGridTextColumn Header="Ходи" Binding="{Binding Result.Moves}" Width="80"/>
+                <DataGridTextColumn Header="Час" Binding="{Binding Result.TimeText}" Width="80"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Result.PlayedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="EmptyText" Grid.Row="2" Text="Поки що немає результатів на цьому рівні" FontSize="18"
+                   Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Очистити таблицю" Style="{StaticResource SecondaryButton}" Width="200" Margin="8,0" Click="Clear_Click"/>
+            <Button Content="У меню" Style="{StaticResource PrimaryButton}" Width="160" Margin="8,0,0,0" Click="Back_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

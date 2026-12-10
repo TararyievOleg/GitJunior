@@ -1,0 +1,20 @@
+﻿MemoryGame
+
+
+winexe
+C#
+.cs
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.App\obj\Release\net8.0-windows\
+MemoryGame.App
+none
+false
+TRACE;RELEASE;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+E:\Учеба\4 курс\курсова\MemoryGame_final\MemoryGame.App\App.xaml
+6-1902731682
+
+8-983113236
+1991771162743
+Controls\CardControl.xaml;MainWindow.xaml;Views\GameView.xaml;Views\RecordsView.xaml;Views\StartView.xaml;Views\WinWindow.xaml;
+
+False
+
