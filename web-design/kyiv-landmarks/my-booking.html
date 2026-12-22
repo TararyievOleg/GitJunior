@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моє бронювання - Визначні місця м. Києва</title>
+  <meta name="description" content="Перегляд і скасування бронювання за номером та e-mail.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html">Екскурсії</a></li>
+          <li><a href="my-booking.html" aria-current="page">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Моє бронювання</h1>
+    <p>Введіть номер із квитка та e-mail, указаний під час бронювання.</p>
+    <form class="filters" id="find-form">
+      <div class="field">
+        <label for="find-number">Номер бронювання</label>
+        <input id="find-number" name="number" type="text" placeholder="KE-000000" required>
+      </div>
+      <div class="field">
+        <label for="find-email">E-mail</label>
+        <input id="find-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="button" type="submit">Знайти бронювання</button>
+    </form>
+    <p class="notice" id="message" role="status" hidden></p>
+    <section id="result" aria-live="polite" hidden>
+      <div class="ticket">
+        <div class="ticket-head"><h2>Бронювання <span id="number"></span></h2></div>
+        <div class="ticket-body"><dl class="facts two" id="facts"></dl></div>
+      </div>
+      <div class="actions">
+        <button class="button" id="cancel" type="button">Скасувати бронювання</button>
+      </div>
+    </section>
+    <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+      <h2 id="cancel-title">Скасувати бронювання?</h2>
+      <p id="refund"></p>
+      <form class="actions" method="dialog">
+        <button class="button" value="cancel-booking">Скасувати бронювання</button>
+        <button class="button plain" value="keep">Залишити</button>
+      </form>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

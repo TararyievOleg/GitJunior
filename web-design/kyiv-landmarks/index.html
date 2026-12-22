@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Визначні місця м. Києва</title>
+  <meta name="description" content="Дванадцять визначних місць Києва та екскурсії до них з онлайн-бронюванням.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content" style="padding-top: 0">
+    <section class="panorama" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Визначні місця Києва</h1>
+        <p class="lead">Оберіть будівлю на панорамі, щоб дізнатися її історію та адресу, або одразу знайдіть екскурсію на свою дату.</p>
+        <div class="panorama-buttons">
+          <button class="button plain" type="button" data-scroll="-1">Назад</button>
+          <button class="button plain" type="button" data-scroll="1">Далі</button>
+        </div>
+      </div>
+      <div class="panorama-ground">
+        <ul class="skyline" aria-label="Панорама визначних місць">
+        <li><a href="landmarks/sofia.html"><img src="images/skyline/sofia.svg" alt="" width="400" height="262"><span>Софійський собор</span></a></li>
+        <li><a href="landmarks/golden-gate.html"><img src="images/skyline/golden-gate.svg" alt="" width="400" height="262"><span>Золоті ворота</span></a></li>
+        <li><a href="landmarks/lavra.html"><img src="images/skyline/lavra.svg" alt="" width="400" height="262"><span>Києво-Печерська лавра</span></a></li>
+        <li><a href="landmarks/andriivska.html"><img src="images/skyline/andriivska.svg" alt="" width="400" height="262"><span>Андріївська церква</span></a></li>
+        <li><a href="landmarks/mykhailivskyi.html"><img src="images/skyline/mykhailivskyi.svg" alt="" width="400" height="262"><span>Михайлівський монастир</span></a></li>
+        <li><a href="landmarks/mariinskyi.html"><img src="images/skyline/mariinskyi.svg" alt="" width="400" height="262"><span>Маріїнський палац</span></a></li>
+        <li><a href="landmarks/opera.html"><img src="images/skyline/opera.svg" alt="" width="400" height="262"><span>Національна опера</span></a></li>
+        <li><a href="landmarks/chimeras.html"><img src="images/skyline/chimeras.svg" alt="" width="400" height="262"><span>Будинок з химерами</span></a></li>
+        <li><a href="landmarks/war-museum.html"><img src="images/skyline/war-museum.svg" alt="" width="400" height="262"><span>Музей війни</span></a></li>
+        <li><a href="landmarks/kontraktova.html"><img src="images/skyline/kontraktova.svg" alt="" width="400" height="262"><span>Контрактова площа</span></a></li>
+        <li><a href="landmarks/pyrohiv.html"><img src="images/skyline/pyrohiv.svg" alt="" width="400" height="262"><span>Пирогів</span></a></li>
+        <li><a href="landmarks/vdng.html"><img src="images/skyline/vdng.svg" alt="" width="400" height="262"><span>ВДНГ</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="search-band" aria-label="Пошук екскурсії">
+      <form class="wrap search" action="excursions.html" method="get">
+        <div class="field">
+          <label for="date">Дата</label>
+          <input id="date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label for="district">Район</label>
+          <select id="district" name="district">
+            <option value="">Усі райони</option>
+            <option>Голосіївський</option>
+            <option>Печерський</option>
+            <option>Подільський</option>
+            <option>Шевченківський</option>
+          </select>
+        </div>
+        <button class="button" type="submit">Знайти екскурсію</button>
+      </form>
+    </section>
+    <section class="wrap block" aria-labelledby="popular">
+      <h2 id="popular">Популярні екскурсії</h2>
+      <ul class="grid">
+        <li class="card">
+          <img src="images/sofia.svg" alt="" width="400" height="300" loading="lazy">
+          <h3>Софія Київська та Золоті ворота</h3>
+          <p>Головні пам’ятки княжого Києва за одну прогулянку.</p>
+          <p><span class="price">350 грн</span>, 120 хв, до 15 осіб</p>
+          <a class="button" href="excursion.html?id=1">Обрати дату</a>
+        </li>
+        <li class="card">
+          <img src="images/mariinskyi.svg" alt="" width="400" height="300" loading="lazy">
+          <h3>Печерські пагорби</h3>
+          <p>Маріїнський палац, лавра та музейний комплекс над Дніпром.</p>
+          <p><span class="price">400 грн</span>, 180 хв, до 12 осіб</p>
+          <a class="button" href="excursion.html?id=2">Обрати дату</a>
+        </li>
+        <li class="card">
+          <img src="images/kontraktova.svg" alt="" width="400" height="300" loading="lazy">
+          <h3>Поділ та Андріївський узвіз</h3>
+          <p>Від торгового Подолу вгору до Андріївської церкви.</p>
+          <p><span class="price">300 грн</span>, 120 хв, до 15 осіб</p>
+          <a class="button" href="excursion.html?id=3">Обрати дату</a>
+        </li>
+      </ul>
+    </section>
+    <section class="wrap block" aria-labelledby="how">
+      <h2 id="how">Як забронювати</h2>
+      <ol class="steps">
+        <li data-title="Оберіть дату й час">Біля кожного часу видно, скільки місць лишилося.</li>
+        <li data-title="Залиште контакти">Реєстрація не потрібна. Місця утримуються 15 хвилин.</li>
+        <li data-title="Оплатіть і збережіть квиток">Скасувати бронювання з поверненням усієї суми можна за 24 години до початку.</li>
+      </ol>
+    </section>
+    <section class="wrap block" aria-labelledby="safety">
+      <h2 id="safety">Під час повітряної тривоги</h2>
+      <p>Група припиняє екскурсію та йде з гідом до укриття. Найближче укриття вказано на сторінці кожної екскурсії та у квитку.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

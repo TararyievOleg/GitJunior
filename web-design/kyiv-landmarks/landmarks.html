@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог визначних місць - Визначні місця м. Києва</title>
+  <meta name="description" content="Каталог визначних місць Києва з адресами, районами та схемою розташування.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html" aria-current="page">Визначні місця</a></li>
+          <li><a href="excursions.html">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Визначні місця</h1>
+    <form class="filters" id="landmark-filters">
+      <div class="field">
+        <label for="query">Назва</label>
+        <input id="query" name="query" type="search" placeholder="Наприклад, собор">
+      </div>
+      <div class="field">
+        <label for="district">Район</label>
+        <select id="district" name="district">
+            <option value="">Усі райони</option>
+            <option>Голосіївський</option>
+            <option>Печерський</option>
+            <option>Подільський</option>
+            <option>Шевченківський</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Категорія</label>
+        <select id="category" name="category">
+            <option value="">Усі категорії</option>
+            <option>Музей</option>
+            <option>Палац або будинок</option>
+            <option>Пам’ятка оборонного зодчества</option>
+            <option>Площа або простір</option>
+            <option>Театр</option>
+            <option>Храм або монастир</option>
+        </select>
+      </div>
+    </form>
+    <div class="view-switch" role="group" aria-label="Вигляд каталогу">
+      <button type="button" data-view="list" aria-pressed="true">Список</button>
+      <button type="button" data-view="map" aria-pressed="false">Карта</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="landmark-list">
+        <li class="card" data-id="1" data-name="Софійський собор" data-district="Шевченківський" data-category="Храм або монастир">
+          <img src="images/sofia.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/sofia.html">Софійський собор</a></h2>
+          <p>вул. Володимирська, 24</p>
+          <p class="muted">Шевченківський район</p>
+        </li>
+        <li class="card" data-id="2" data-name="Золоті ворота" data-district="Шевченківський" data-category="Пам’ятка оборонного зодчества">
+          <img src="images/golden-gate.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/golden-gate.html">Золоті ворота</a></h2>
+          <p>вул. Володимирська, 40-А</p>
+          <p class="muted">Шевченківський район</p>
+        </li>
+        <li class="card" data-id="3" data-name="Києво-Печерська лавра" data-district="Печерський" data-category="Храм або монастир">
+          <img src="images/lavra.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/lavra.html">Києво-Печерська лавра</a></h2>
+          <p>вул. Лаврська, 9</p>
+          <p class="muted">Печерський район</p>
+        </li>
+        <li class="card" data-id="4" data-name="Андріївська церква" data-district="Шевченківський" data-category="Храм або монастир">
+          <img src="images/andriivska.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/andriivska.html">Андріївська церква</a></h2>
+          <p>Андріївський узвіз, 23</p>
+          <p class="muted">Шевченківський район</p>
+        </li>
+        <li class="card" data-id="5" data-name="Михайлівський Золотоверхий монастир" data-district="Шевченківський" data-category="Храм або монастир">
+          <img src="images/mykhailivskyi.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/mykhailivskyi.html">Михайлівський Золотоверхий монастир</a></h2>
+          <p>вул. Трьохсвятительська, 8</p>
+          <p class="muted">Шевченківський район</p>
+        </li>
+        <li class="card" data-id="6" data-name="Маріїнський палац" data-district="Печерський" data-category="Палац або будинок">
+          <img src="images/mariinskyi.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/mariinskyi.html">Маріїнський палац</a></h2>
+          <p>вул. Михайла Грушевського, 5-А</p>
+          <p class="muted">Печерський район</p>
+        </li>
+        <li class="card" data-id="7" data-name="Національна опера України" data-district="Шевченківський" data-category="Театр">
+          <img src="images/opera.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/opera.html">Національна опера України</a></h2>
+          <p>вул. Володимирська, 50</p>
+          <p class="muted">Шевченківський район</p>
+        </li>
+        <li class="card" data-id="8" data-name="Будинок з химерами" data-district="Печерський" data-category="Палац або будинок">
+          <img src="images/chimeras.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/chimeras.html">Будинок з химерами</a></h2>
+          <p>вул. Банкова, 10</p>
+          <p class="muted">Печерський район</p>
+        </li>
+        <li class="card" data-id="9" data-name="Національний музей історії України у Другій світовій війні" data-district="Печерський" data-category="Музей">
+          <img src="images/war-museum.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/war-museum.html">Національний музей історії України у Другій світовій війні</a></h2>
+          <p>вул. Лаврська, 27</p>
+          <p class="muted">Печерський район</p>
+        </li>
+        <li class="card" data-id="10" data-name="Контрактова площа" data-district="Подільський" data-category="Площа або простір">
+          <img src="images/kontraktova.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/kontraktova.html">Контрактова площа</a></h2>
+          <p>Контрактова площа</p>
+          <p class="muted">Подільський район</p>
+        </li>
+        <li class="card" data-id="11" data-name="Музей народної архітектури та побуту (Пирогів)" data-district="Голосіївський" data-category="Музей">
+          <img src="images/pyrohiv.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/pyrohiv.html">Музей народної архітектури та побуту (Пирогів)</a></h2>
+          <p>вул. Академіка Тронька, 1</p>
+          <p class="muted">Голосіївський район</p>
+        </li>
+        <li class="card" data-id="12" data-name="ВДНГ" data-district="Голосіївський" data-category="Площа або простір">
+          <img src="images/vdng.svg" alt="" width="400" height="300" loading="lazy">
+          <h2><a href="landmarks/vdng.html">ВДНГ</a></h2>
+          <p>просп. Академіка Глушкова, 1</p>
+          <p class="muted">Голосіївський район</p>
+        </li>
+    </ul>
+      <div class="map" id="landmark-map" hidden>
+        <svg viewBox="0 0 680 570" aria-label="Схема розташування визначних місць">
+          <rect width="680" height="570" fill="#eaf1fb"/>
+          <path d="M462 -20C477 70 505 130 530 190S575 330 590 400S640 520 650 600" fill="none" stroke="#8fb0d9" stroke-width="58"/>
+          <text x="545" y="215" font-size="16" fill="#143763" transform="rotate(65 545 215)">Дніпро</text>
+          <path d="M20 412H470" stroke="#6d87a8" stroke-width="2" stroke-dasharray="6 6"/>
+          <text x="20" y="402" font-size="14" fill="#52647a">Нижче лінії - південь міста, масштаб інший</text>
+          <a href="landmarks/sofia.html" data-id="1">
+            <circle cx="202" cy="152" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="202" y="157" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">1</text>
+            <text x="182" y="157" text-anchor="end" font-size="15" font-weight="700" fill="#143763">Софійський собор</text>
+          </a>
+          <a href="landmarks/golden-gate.html" data-id="2">
+            <circle cx="207" cy="196" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="207" y="201" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">2</text>
+            <text x="187" y="201" text-anchor="end" font-size="15" font-weight="700" fill="#143763">Золоті ворота</text>
+          </a>
+          <a href="landmarks/lavra.html" data-id="3">
+            <circle cx="423" cy="303" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="423" y="308" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">3</text>
+            <text x="403" y="308" text-anchor="end" font-size="15" font-weight="700" fill="#143763">Києво-Печерська лавра</text>
+          </a>
+          <a href="landmarks/andriivska.html" data-id="4">
+            <circle cx="218" cy="108" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="218" y="113" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">4</text>
+            <text x="238" y="113" font-size="15" font-weight="700" fill="#143763">Андріївська церква</text>
+          </a>
+          <a href="landmarks/mykhailivskyi.html" data-id="5">
+            <circle cx="246" cy="140" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="246" y="145" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">5</text>
+            <text x="266" y="151" font-size="15" font-weight="700" fill="#143763">Михайлівський монастир</text>
+          </a>
+          <a href="landmarks/mariinskyi.html" data-id="6">
+            <circle cx="321" cy="186" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="321" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">6</text>
+            <text x="341" y="191" font-size="15" font-weight="700" fill="#143763">Маріїнський палац</text>
+          </a>
+          <a href="landmarks/opera.html" data-id="7">
+            <circle cx="172" cy="228" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="172" y="233" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">7</text>
+            <text x="152" y="233" text-anchor="end" font-size="15" font-weight="700" fill="#143763">Національна опера</text>
+          </a>
+          <a href="landmarks/chimeras.html" data-id="8">
+            <circle cx="273" cy="226" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="273" y="231" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">8</text>
+            <text x="293" y="231" font-size="15" font-weight="700" fill="#143763">Будинок з химерами</text>
+          </a>
+          <a href="landmarks/war-museum.html" data-id="9">
+            <circle cx="453" cy="367" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="453" y="372" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">9</text>
+            <text x="433" y="372" text-anchor="end" font-size="15" font-weight="700" fill="#143763">Музей війни</text>
+          </a>
+          <a href="landmarks/kontraktova.html" data-id="10">
+            <circle cx="213" cy="62" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="213" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">10</text>
+            <text x="233" y="67" font-size="15" font-weight="700" fill="#143763">Контрактова площа</text>
+          </a>
+          <a href="landmarks/pyrohiv.html" data-id="11">
+            <circle cx="188" cy="520" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="188" y="525" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">11</text>
+            <text x="208" y="525" font-size="15" font-weight="700" fill="#143763">Пирогів</text>
+          </a>
+          <a href="landmarks/vdng.html" data-id="12">
+            <circle cx="112" cy="458" r="14" fill="#f2b705" stroke="#ffffff" stroke-width="2"/>
+            <text class="pin-text" x="112" y="463" text-anchor="middle" font-size="14" font-weight="800" fill="#143763">12</text>
+            <text x="132" y="463" font-size="15" font-weight="700" fill="#143763">ВДНГ</text>
+          </a>
+        </svg>
+      </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оплата - Визначні місця м. Києва</title>
+  <meta name="description" content="Перехід до оплати бронювання.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html" aria-current="page">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <nav class="crumbs" aria-label="Шлях сторінками">
+      <ol>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="excursions.html">Екскурсії</a></li>
+        <li aria-current="page">Оплата</li>
+      </ol>
+    </nav>
+    <h1>Оплата</h1>
+    <div class="notice bad" id="no-payment" hidden>
+      <p>Це бронювання вже оплачено, скасовано або час утримання місць минув.</p>
+      <a href="excursions.html">Перейти до екскурсій</a>
+    </div>
+    <section id="payment" hidden>
+      <p class="notice">Це навчальна версія сайту: кошти не списуються, дані картки вводити не потрібно. У робочій системі тут відкриється захищена сторінка платіжного сервісу.</p>
+      <dl class="facts two" id="summary"></dl>
+      <p>Місця утримуються ще <strong id="timer">15:00</strong></p>
+      <div class="actions">
+        <button class="button" id="pay" type="button">Оплатити</button>
+        <button class="button plain" id="refuse" type="button">Відмовитися від бронювання</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

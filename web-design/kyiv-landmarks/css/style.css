@@ -1,0 +1,325 @@
+/* Визначні місця м. Києва. Стилі: спершу мобільні екрани, далі ширші */
+
+@font-face {
+  font-family: "Arsenal";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/arsenal-cyrillic-700-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Arsenal";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/arsenal-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Mulish";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/mulish-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Mulish";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("../fonts/mulish-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+:root {
+  --blue: #1f4e8c;
+  --navy: #143763;
+  --yellow: #f2b705;
+  --sky: #eaf1fb;
+  --line: #c7d8ee;
+  --text: #22303f;
+  --error: #b3261e;
+  --page: 75rem;
+  --gap: 1.25rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 400 1.0625rem/1.6 "Mulish", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.6em;
+  font-family: "Arsenal", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--navy);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; max-width: 68ch; }
+a { color: var(--blue); text-underline-offset: 0.18em; }
+a:hover { color: var(--navy); }
+img { display: block; max-width: 100%; height: auto; }
+ul, ol { padding: 0; margin: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gap);
+}
+main { flex: 1; padding-block: 1.75rem 3.5rem; }
+.block { margin-top: 3.25rem; }
+.lead { font-size: 1.2rem; }
+.muted { color: #52647a; }
+
+.skip {
+  position: absolute;
+  left: -999px;
+  padding: 0.6rem 1rem;
+  background: var(--yellow);
+  color: var(--navy);
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* Шапка та меню */
+.site-header { background: var(--blue); color: #fff; }
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  padding-block: 0.8rem;
+  font: 700 1.4rem/1.2 "Arsenal", Georgia, serif;
+  color: #fff;
+  text-decoration: none;
+}
+.logo:hover { color: #fff; }
+.menu-button {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.site-nav { flex-basis: 100%; padding-bottom: 0.6rem; }
+.js .site-nav:not(.is-open) { display: none; }
+.site-nav a {
+  display: block;
+  padding: 0.65rem 0;
+  color: #fff;
+  text-decoration: none;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+.site-nav a:hover { text-decoration: underline; }
+.site-nav a[aria-current] { font-weight: 800; color: var(--yellow); }
+
+.site-footer {
+  padding-block: 1.5rem;
+  font-size: 0.95rem;
+  background: var(--navy);
+  color: #fff;
+}
+.site-footer p { max-width: none; }
+.site-footer p:last-child { margin: 0; }
+
+/* Кнопки та поля */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  color: var(--navy);
+  background: var(--yellow);
+  border: 2px solid var(--yellow);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.button:hover { background: #ffcb2e; border-color: #ffcb2e; color: var(--navy); }
+.button.plain { background: #fff; border-color: var(--blue); color: var(--blue); }
+.button.plain:hover { background: var(--sky); }
+
+.field { display: grid; gap: 0.3rem; align-content: start; }
+.field label { font-weight: 700; }
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #6d87a8;
+  border-radius: 4px;
+}
+.field [aria-invalid="true"] { border: 2px solid var(--error); }
+.error { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--error); }
+.check { display: flex; gap: 0.7rem; align-items: flex-start; }
+.check input { width: 1.35rem; height: 1.35rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--blue); }
+
+/* Головна: панорама місць */
+.panorama { background: var(--sky); padding-top: 2.25rem; overflow: hidden; }
+.panorama .lead { margin-bottom: 0.5rem; }
+.panorama-buttons { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.skyline {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 1.25rem var(--gap) 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.skyline::-webkit-scrollbar { display: none; }
+.skyline li { flex: 0 0 min(72vw, 19rem); scroll-snap-align: center; }
+.skyline a { display: block; color: #fff; text-decoration: none; }
+.skyline img { width: 100%; }
+.skyline span {
+  display: block;
+  min-height: 4.6rem;
+  margin-inline: -0.25rem;
+  padding: 0.7rem 0.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.skyline a:hover span,
+.skyline a:focus-visible span { text-decoration: underline; color: var(--yellow); }
+.panorama-ground {
+  position: relative;
+  background: linear-gradient(to top, var(--blue) 4.6rem, var(--yellow) 4.6rem, var(--yellow) calc(4.6rem + 4px), transparent 0);
+}
+
+/* Пошук і фільтри */
+.search { display: grid; gap: 1rem; padding-block: 1.5rem; }
+.search-band { background: var(--blue); color: #fff; }
+.search-band .button { align-self: end; }
+.filters { display: grid; gap: 1rem; margin-block: 1.25rem; padding: 1.1rem; background: var(--sky); border-radius: 4px; }
+.count { font-weight: 700; }
+.view-switch { display: inline-flex; margin-bottom: 1.25rem; border: 2px solid var(--blue); border-radius: 4px; }
+.view-switch button { padding: 0.45rem 1.1rem; font: inherit; font-weight: 700; color: var(--blue); background: #fff; border: 0; cursor: pointer; }
+.view-switch button[aria-pressed="true"] { color: #fff; background: var(--blue); }
+
+/* Каталог */
+.grid { display: grid; gap: 2rem 1.5rem; }
+.card { display: flex; flex-direction: column; }
+.card img { width: 100%; border-radius: 4px; }
+.card h2, .card h3 { margin: 0.8rem 0 0.25rem; font-size: 1.35rem; }
+.card p { margin: 0; }
+.card .button { margin-top: 0.9rem; align-self: flex-start; }
+.price { font-weight: 800; color: var(--navy); }
+
+.map { max-width: 46rem; border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; }
+.map svg { display: block; width: 100%; min-width: 34rem; height: auto; }
+.map a:hover circle,
+.map a:focus circle { fill: var(--navy); }
+.map a:hover .pin-text,
+.map a:focus .pin-text { fill: #fff; }
+.map a:focus { outline: none; }
+
+/* Сторінка місця та екскурсії */
+.crumbs { margin-bottom: 1rem; font-size: 0.95rem; }
+.crumbs li { display: inline; }
+.crumbs li + li::before { content: "/"; margin-inline: 0.5rem; color: #6d87a8; }
+.detail { display: grid; gap: 1.75rem; }
+.detail img { width: 100%; border-radius: 4px; }
+figure { margin: 0; }
+figcaption { margin-top: 0.4rem; font-size: 0.92rem; color: #52647a; }
+.facts { display: grid; gap: 0.7rem; margin: 0 0 1.25rem; }
+.facts div { padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 0.95rem; color: #52647a; }
+.facts dd { margin: 0; font-weight: 700; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.pager a:last-child { text-align: right; }
+.route { counter-reset: stop; display: grid; gap: 0.6rem; margin-bottom: 1.5rem; }
+.route li { counter-increment: stop; display: flex; gap: 0.8rem; align-items: baseline; }
+.route li::before { content: counter(stop); flex: none; width: 1.9rem; height: 1.9rem; line-height: 1.9rem; text-align: center; font-weight: 800; color: #fff; background: var(--blue); border-radius: 50%; }
+.steps { display: grid; gap: 1.25rem; counter-reset: stop; }
+.steps li { counter-increment: stop; padding-top: 0.9rem; border-top: 4px solid var(--yellow); }
+.steps li::before { content: counter(stop) ". " attr(data-title); display: block; font: 700 1.35rem/1.3 "Arsenal", Georgia, serif; color: var(--navy); }
+
+.marks { padding-left: 1.2rem; list-style: square; }
+.marks li::marker { color: var(--yellow); }
+
+/* Вибір дати й часу */
+.choice { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0; border: 0; }
+.choice button { min-width: 6.4rem; padding: 0.6rem 0.8rem; font: inherit; line-height: 1.35; color: var(--blue); background: #fff; border: 2px solid var(--blue); border-radius: 4px; cursor: pointer; }
+.choice button strong { display: block; }
+.choice button[aria-pressed="true"] { color: #fff; background: var(--blue); }
+.choice button:disabled { color: #5b6b7d; background: #eceff3; border-color: #b9c3cf; cursor: not-allowed; }
+.panel { padding: 1.25rem; background: var(--sky); border-radius: 4px; }
+
+/* Бронювання */
+.booking { display: grid; gap: 1.75rem; }
+.booking form { display: grid; gap: 0.9rem; max-width: 34rem; }
+.summary dl { margin: 0; }
+.total { margin: 0.8rem 0 0; font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.25rem; }
+.ticket { max-width: 40rem; border: 2px solid var(--blue); border-radius: 4px; }
+.ticket-head { padding: 1rem 1.25rem; color: #fff; background: var(--blue); }
+.ticket-head h2 { margin: 0; color: #fff; }
+.ticket-body { padding: 1.25rem; }
+.ticket-body .facts { margin: 0; }
+.notice { max-width: 40rem; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; background: #fff6d6; border-left: 5px solid var(--yellow); }
+.notice.bad { background: #fbeaea; border-color: var(--error); }
+
+dialog { width: min(34rem, calc(100% - 2rem)); padding: 1.5rem; color: var(--text); border: 0; border-radius: 4px; }
+dialog::backdrop { background: rgb(20 55 99 / 0.6); }
+
+/* Планшети */
+@media (min-width: 40rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search { grid-template-columns: 1fr 1fr auto; }
+  .filters { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); align-items: end; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts.two { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+}
+
+/* Комп'ютери */
+@media (min-width: 60rem) {
+  .menu-button { display: none; }
+  .site-nav,
+  .js .site-nav:not(.is-open) { display: block; flex-basis: auto; padding: 0; }
+  .site-nav ul { display: flex; gap: 1.75rem; }
+  .site-nav a { border: 0; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detail { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .booking { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .skyline { padding-inline: max(var(--gap), calc((100vw - var(--page)) / 2 + var(--gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .actions, .notice, .crumbs { display: none; }
+}

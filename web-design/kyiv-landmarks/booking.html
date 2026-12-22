@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронювання - Визначні місця м. Києва</title>
+  <meta name="description" content="Форма бронювання екскурсії без реєстрації.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html" aria-current="page">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <nav class="crumbs" aria-label="Шлях сторінками">
+      <ol>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="excursions.html">Екскурсії</a></li>
+        <li aria-current="page">Бронювання</li>
+      </ol>
+    </nav>
+    <h1>Бронювання екскурсії</h1>
+    <div class="notice bad" id="no-slot" hidden>
+      <p>На цей час забронювати не можна: місць немає або екскурсія вже почалася.</p>
+      <a href="excursions.html">Перейти до екскурсій</a>
+    </div>
+    <div class="booking" id="booking" hidden>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="name">Ім’я та прізвище</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+          <p class="error" id="email-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+380XXXXXXXXX" aria-describedby="phone-error" required>
+          <p class="error" id="phone-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="seats">Кількість осіб</label>
+          <input id="seats" name="seats" type="number" min="1" value="1" inputmode="numeric" aria-describedby="seats-hint seats-error" required>
+          <p class="muted" id="seats-hint" style="margin: 0"></p>
+          <p class="error" id="seats-error" role="alert"></p>
+        </div>
+        <div>
+          <div class="check">
+            <input id="consent" name="consent" type="checkbox" aria-describedby="consent-error" required>
+            <label for="consent">Погоджуюся на обробку персональних даних</label>
+          </div>
+          <p class="error" id="consent-error" role="alert"></p>
+          <button class="button plain" type="button" data-dialog="privacy">Які дані ми зберігаємо</button>
+        </div>
+        <button class="button" type="submit">Перейти до оплати</button>
+      </form>
+      <aside class="panel summary" aria-label="Ваше замовлення">
+        <h2>Ваше замовлення</h2>
+        <dl class="facts" id="summary"></dl>
+        <p class="total" id="total" aria-live="polite"></p>
+      </aside>
+    </div>
+    <dialog id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Які дані ми зберігаємо</h2>
+      <p>Лише ім’я, e-mail і телефон. Вони потрібні, щоб надіслати квиток і повідомити про зміни. Дані платіжних карток не зберігаються.</p>
+      <p>У навчальній версії дані лишаються тільки у вашому браузері.</p>
+      <form method="dialog"><button class="button">Зрозуміло</button></form>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

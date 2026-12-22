@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Екскурсія - Визначні місця м. Києва</title>
+  <meta name="description" content="Маршрут екскурсії, місце зустрічі, найближче укриття та вільні місця.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/excursion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html" aria-current="page">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <nav class="crumbs" aria-label="Шлях сторінками">
+      <ol>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="excursions.html">Екскурсії</a></li>
+        <li aria-current="page" id="crumb">Екскурсія</li>
+      </ol>
+    </nav>
+    <div class="notice bad" id="not-found">
+      <p>Таку екскурсію не знайдено. Оберіть іншу зі списку.</p>
+      <a href="excursions.html">Перейти до екскурсій</a>
+    </div>
+    <article id="excursion" hidden>
+      <h1 id="title">Екскурсія</h1>
+      <div class="detail">
+        <div>
+          <img id="image" src="images/sofia.svg" alt="" width="400" height="300">
+          <p class="lead block" id="description" style="margin-top: 1.25rem"></p>
+          <h2>Маршрут</h2>
+          <ol class="route" id="route"></ol>
+        </div>
+        <div>
+          <dl class="facts" id="facts"></dl>
+          <div class="panel">
+            <p id="no-slots" hidden>Розклад цієї екскурсії ще уточнюється. Зверніть увагу на інші екскурсії.</p>
+            <div id="slots">
+              <h2>Дата</h2>
+              <div class="choice" id="days" role="group" aria-label="Дата екскурсії"></div>
+              <h2>Час</h2>
+              <div class="choice" id="times" role="group" aria-label="Час початку"></div>
+              <a class="button" id="book" href="booking.html" hidden>Забронювати</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>

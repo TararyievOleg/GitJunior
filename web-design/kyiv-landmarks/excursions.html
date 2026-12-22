@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Екскурсії - Визначні місця м. Києва</title>
+  <meta name="description" content="Екскурсії визначними місцями Києва: фільтр за датою, районом і ціною.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Екскурсії Києвом</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="site-nav" id="menu" aria-label="Головне меню">
+        <ul>
+          <li><a href="landmarks.html">Визначні місця</a></li>
+          <li><a href="excursions.html" aria-current="page">Екскурсії</a></li>
+          <li><a href="my-booking.html">Моє бронювання</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Екскурсії</h1>
+    <form class="filters" id="excursion-filters">
+      <div class="field">
+        <label for="date">Дата</label>
+        <input id="date" name="date" type="date">
+      </div>
+      <div class="field">
+        <label for="district">Район</label>
+        <select id="district" name="district">
+            <option value="">Усі райони</option>
+            <option>Голосіївський</option>
+            <option>Печерський</option>
+            <option>Подільський</option>
+            <option>Шевченківський</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price">Ціна до, грн</label>
+        <input id="price" name="price" type="number" min="0" step="50" inputmode="numeric">
+      </div>
+      <button class="button plain" type="reset">Скинути фільтри</button>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="excursion-list">
+        <li class="card" data-id="1">
+          <img src="images/sofia.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Софія Київська та Золоті ворота</h2>
+          <p>Головні пам’ятки княжого Києва за одну прогулянку.</p>
+          <p><span class="price">350 грн</span>, 120 хв, до 15 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=1">Обрати дату</a>
+        </li>
+        <li class="card" data-id="2">
+          <img src="images/mariinskyi.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Печерські пагорби</h2>
+          <p>Маріїнський палац, лавра та музейний комплекс над Дніпром.</p>
+          <p><span class="price">400 грн</span>, 180 хв, до 12 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=2">Обрати дату</a>
+        </li>
+        <li class="card" data-id="3">
+          <img src="images/kontraktova.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Поділ та Андріївський узвіз</h2>
+          <p>Від торгового Подолу вгору до Андріївської церкви.</p>
+          <p><span class="price">300 грн</span>, 120 хв, до 15 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=3">Обрати дату</a>
+        </li>
+        <li class="card" data-id="4">
+          <img src="images/mykhailivskyi.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Вечірнє Верхнє місто</h2>
+          <p>Вечірній маршрут між соборами Верхнього міста.</p>
+          <p><span class="price">250 грн</span>, 90 хв, до 15 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=4">Обрати дату</a>
+        </li>
+        <li class="card" data-id="5">
+          <img src="images/pyrohiv.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Пирогів: українське село</h2>
+          <p>Традиційна архітектура різних регіонів України.</p>
+          <p><span class="price">450 грн</span>, 240 хв, до 20 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=5">Обрати дату</a>
+        </li>
+        <li class="card" data-id="6">
+          <img src="images/opera.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>Театральний Київ</h2>
+          <p>Історія опери та театральних кварталів міста.</p>
+          <p><span class="price">320 грн</span>, 90 хв, до 12 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=6">Обрати дату</a>
+        </li>
+        <li class="card" data-id="7">
+          <img src="images/vdng.svg" alt="" width="400" height="300" loading="lazy">
+          <h2>ВДНГ: архітектура павільйонів</h2>
+          <p>Павільйони та парк виставкового комплексу.</p>
+          <p><span class="price">200 грн</span>, 90 хв, до 20 осіб</p>
+          <p class="muted" data-next></p>
+          <a class="button" href="excursion.html?id=7">Обрати дату</a>
+        </li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Навчальний проєкт з виробничо-технологічної практики. Тарариєв О. В., група ІПЗ&nbsp;-&nbsp;42Д, 2026.</p>
+      <p>Адреси місць справжні. Ціни, гіди та розклад умовні, кошти не списуються.</p>
+    </div>
+  </footer>
+</body>
+</html>
